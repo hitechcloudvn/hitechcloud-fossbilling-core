@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="hitechcloud">
+  <rule ref="PSR12"/>
+  <rule ref="Generic.Files.LineLength"><properties><property name="lineLimit" value="200"/><property name="absoluteLineLimit" value="0"/></properties></rule>
+  <!-- FOSSBilling API methods are snake_case by platform convention -->
+  <rule ref="PSR1.Methods.CamelCapsMethodName"><exclude-pattern>src/*ApiTrait.php</exclude-pattern></rule>
+  <rule ref="PSR1.Classes.ClassDeclaration.MultipleClasses"><exclude-pattern>tests/*</exclude-pattern></rule>
+  <file>src</file>
+  <file>tests</file>
+  <exclude-pattern>src/Testing/*stubs.php</exclude-pattern>
+</ruleset>

@@ -1,0 +1,62 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Generates the FOSSBilling module directory for one HiTechCloud service group.
+ *   bin/generate-module <group> <output-dir> [version]
+ *   bin/generate-module domains <output-dir> [version]   (registrar adapter)
+ */
+
+$root = dirname(__DIR__);
+[$self, $group, $out] = $argv + [null, null, null];
+$version = $argv[3] ?? '0.1.0';
+if ($group === null || $out === null || !preg_match('/^[a-z]+$/', $group)) {
+    fwrite(STDERR, "usage: generate-module <group> <output-dir> [version]\n");
+    exit(2);
+}
+$titles = [
+    'cloudserver' => 'Cloud Server', 'gpu' => 'Cloud GPU', 'dedicated' => 'Dedicated Server & Colocation',
+    'storage' => 'Storage & Backup', 'hostingemail' => 'Hosting & Email', 'ssl' => 'SSL Certificates',
+    'dns' => 'DNS Hosting', 'licenses' => 'Software Licenses', 'services' => 'Managed & Network Services',
+    'domains' => 'Domains',
+];
+if (!isset($titles[$group])) {
+    fwrite(STDERR, "unknown group $group\n");
+    exit(2);
+}
+
+function copyTree(string $from, string $to, array $map): void
+{
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
+    foreach ($it as $file) {
+        $rel = strtr(substr($file->getPathname(), strlen($from) + 1), $map);
+        $dest = $to . '/' . $rel;
+        if ($file->isDir()) {
+            @mkdir($dest, 0755, true);
+            continue;
+        }
+        @mkdir(dirname($dest), 0755, true);
+        file_put_contents($dest, strtr((string) file_get_contents($file->getPathname()), $map));
+    }
+}
+
+if ($group === 'domains') {
+    @mkdir($out, 0755, true);
+    copy($root . '/templates/registrar/HiTechCloud.php', $out . '/HiTechCloud.php');
+    @mkdir($out . '/HiTechCloud', 0755, true);
+    echo "registrar adapter written to $out\n";
+    exit(0);
+}
+
+$module = 'servicehitechcloud' . $group;
+$map = [
+    '{{GROUP}}' => $group,
+    '{{module}}' => $module,
+    '{{MODULE}}' => ucfirst($module),
+    '{{TITLE}}' => $titles[$group],
+    '{{VERSION}}' => $version,
+];
+copyTree($root . '/templates/module', $out . '/' . ucfirst($module), $map);
+echo "module written to $out/" . ucfirst($module) . "\n";

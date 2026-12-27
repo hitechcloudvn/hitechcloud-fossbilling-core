@@ -1,0 +1,7 @@
+parameters:
+  level: 5
+  paths: [src]
+  bootstrapFiles: [src/Testing/stubs.php]
+  excludePaths: [src/Testing/stubs.php, src/Testing/registrar-stubs.php]
+  ignoreErrors:
+    - identifier: trait.unused
