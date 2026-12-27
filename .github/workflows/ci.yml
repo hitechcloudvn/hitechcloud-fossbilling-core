@@ -22,7 +22,7 @@ jobs:
         run: git clone --depth 1 -b v2.0.0 https://github.com/hitechcloudvn/hitechcloud-sdk vendor-src/hitechcloud-sdk
       - run: composer update --no-interaction --prefer-dist
       - name: Lint
-        run: find src tests templates bin -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null && php -l bin/generate-module
+        run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null && php -l bin/generate-module
       - name: Coding standard
         run: vendor/bin/phpcs -q --warning-severity=0
       - name: Static analysis
@@ -30,7 +30,10 @@ jobs:
       - name: Tests (mock HTTP)
         run: vendor/bin/phpunit
       - name: Generator smoke test
-        run: for g in cloudserver gpu dedicated storage hostingemail ssl dns licenses services domains; do php bin/generate-module $g build/$g > /dev/null; done
+        run: |
+          for g in cloudserver gpu dedicated storage hostingemail ssl dns licenses services domains; do php bin/generate-module $g build/$g > /dev/null; done
+          find build -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          ! grep -rE '\{\{(GROUP|module|MODULE|TITLE|VERSION)\}\}' build
 
   gitleaks:
     runs-on: ubuntu-latest
