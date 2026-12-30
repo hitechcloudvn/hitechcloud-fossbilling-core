@@ -1,8 +1,20 @@
-# HiTechCloud reseller modules for FOSSBilling — core
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Reseller Core for FOSSBilling: Shared PHP code of the HiTechCloud product types and registrar for FOSSBilling"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Reseller Core for FOSSBilling
 
-Shared code of the HiTechCloud reseller modules for [FOSSBilling](https://fossbilling.org): resell services of [my.hitechcloud.vn](https://my.hitechcloud.vn) through the public HiTechCloud User API. One module per service group; this package is bundled inside each module's release zip, you do not install it separately.
+**English** · [Tiếng Việt](README.vi.md)
+
+Library for the HiTechCloud modules for [FOSSBilling](https://fossbilling.org), the open source billing panel. It holds the service type, the admin and client API, the registrar adapter and the product import; ordering itself is done by the engine [hitechcloud-reseller-php](https://github.com/hitechcloudvn/hitechcloud-reseller-php) on the public User API of [my.hitechcloud.vn](https://my.hitechcloud.vn). Each module zip contains it, there is nothing to install separately.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-fossbilling-core-en.pptx), [PDF](docs/presentation/hitechcloud-fossbilling-core-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the library provides: Service type; Admin and client API; Registrar adapter; Product import; Module generator; Shared tests"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="FOSSBilling → BaseService → Reseller engine → User API"></p>
+
+## Modules by service group
 
 | Module | Group | Products |
 |---|---|---|
@@ -30,7 +42,7 @@ Shared code of the HiTechCloud reseller modules for [FOSSBilling](https://fossbi
 
 Provisioning itself lives in the platform-neutral engine [hitechcloud-reseller-php](https://github.com/hitechcloudvn/hitechcloud-reseller-php) on top of the official [PHP SDK](https://github.com/hitechcloudvn/hitechcloud-sdk).
 
-## Honest behaviour
+## How the core behaves
 
 Unsupported operations fail with a clear message (for example suspension of storage services, withdrawing a cancellation, deleting a domain). Unpaid upstream invoices make activation/renewal fail with the reason; a retry pays the open invoice and never orders twice.
 
@@ -45,3 +57,7 @@ bin/generate-module cloudserver /tmp/out
 ## License
 
 MIT
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
